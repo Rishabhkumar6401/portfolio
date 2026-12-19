@@ -12,7 +12,7 @@ export const hero = {
   tag: "3+ years in production",
   // Rendered on two lines: I'm Rishabh, / a <i>backend</i> engineer.
   headline: { first: "I'm Rishabh,", before: "a ", accent: "backend", after: " engineer." },
-  intro: "I like interesting problems and uneventful deployments.",
+  intro: "I build the part of an app you don’t see, but definitely notice when it’s slow.",
 } as const;
 
 // The one sentence under the hero. It lights up word by word as the visitor scrolls.
