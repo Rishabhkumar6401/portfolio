@@ -1,0 +1,102 @@
+/* Portfolio views */
+.folio{--violet:#baabff;--dot:var(--violet);background:#100e22;color:#f7f5ff;font:500 17px/1.7 "Manrope Variable",sans-serif;min-height:100vh;padding:30px 0 80px}
+.switcher,.links,.links a,.journal h2,.journal summary,.journal .more,.tabs,.tabs button,.console,.console button,.titlebar{display:flex;align-items:center;gap:9px}
+.switcher{margin:auto;width:fit-content;background:#12121ee6;border:1px solid #ffffff26;border-radius:40px;padding:4px;position:relative;z-index:2;gap:2px}
+.switcher a{font:500 13px "IBM Plex Mono";padding:9px 15px;border-radius:32px;color:#d6d4ea}
+.switcher a[aria-current],.links a:first-child{background:var(--violet);color:#10101b}
+.links{gap:22px;margin-top:30px}
+.links b{font:bold 19px Arial}
+.links a:first-child{padding:10px 18px;border-radius:9px;font-size:15px;font-weight:800}
+.links a,.switcher a{transition:.25s}
+.links a:hover,.switcher a:hover{transform:translateY(-3px)}
+.journal{width:min(86%,800px);margin:auto}
+.journal h2,.folio aside,.journal summary,.folio small,.hint,.tabs,.console,.titlebar{font:500 13px/1.6 "IBM Plex Mono",monospace}
+.journal h2,.folio aside{text-transform:uppercase;letter-spacing:.12em;margin-bottom:24px;color:var(--violet)}
+.journal h2:after{content:"";height:1px;background:#ffffff29;flex:1;margin-left:12px}
+.journal section{margin-bottom:62px}
+.journal p{color:#c7c5d6;margin:14px 0}
+.journal strong,.journal h3 a{color:#f2f2ff;font-weight:700}
+.journal a,.journal summary,.journal a:hover,.journal h3 a:hover{color:var(--violet)}
+.journal article{display:flex;gap:24px;padding:14px 0 32px}
+.art{display:grid;place-items:center;flex:none;width:62px;height:62px;border-radius:15px;background:#ffffff0e;color:var(--violet);border:1px solid #ffffff20;transition:.4s}
+.journal article:hover .art{transform:rotate(-9deg) scale(1.08)}
+.journal h3{font-size:23px;letter-spacing:-.04em;line-height:1.3}
+.journal article p{margin:8px 0 12px}
+.journal aside{margin:0;font-size:12px;letter-spacing:.025em;color:#aaa8bb}
+.journal summary{cursor:pointer;margin-top:12px;width:fit-content}
+.journal details[open] svg{transform:rotate(45deg)}
+.entry{margin:36px 0}
+.entry aside{margin-bottom:10px}
+.entry p{padding-left:20px;position:relative}
+.entry p:before{position:absolute;content:"›";left:0;color:var(--violet)}
+.journal section,.opening,.desktop{animation:appear .65s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}}
+
+.pixel{--violet:#ffc18b;background:radial-gradient(ellipse at 75% 340px,#44235b 0,transparent 550px),#120f25}
+.opening{display:grid;grid-template-columns:44% 56%;align-items:center;margin:0 auto 55px;width:min(87%,1250px);padding:clamp(65px,7vw,110px) 0;border-bottom:2px dashed #493766}
+.pixel h1,.pixel h2,.pixel small,.pixel .journal h2{font-family:"Press Start 2P",monospace;font-weight:400}
+.pixel small{font-size:12px;color:#b39bfa}
+.pixel small span{color:#ff789b;margin-left:12px}
+.pixel h1{font-size:clamp(38px,4.6vw,67px);line-height:1.3;text-shadow:5px 6px #744497;margin:24px 0}
+.pixel h1 span{animation:shine 1.3s steps(2) infinite}
+.pixel h2{font-size:clamp(14px,1.44vw,21px);color:var(--violet)}
+.pixel .opening p{max-width:385px;font:500 16px/1.7 "IBM Plex Mono";color:#cdc2ec;margin:20px 0}
+.pixel .links a:first-child,.pixel .art{border-radius:0;box-shadow:4px 4px #ae5771}
+.room{position:relative}
+.room svg{width:100%;display:block}
+.room button{position:absolute;width:24%;height:40%;top:43%;left:4%}
+.room .catHit{left:70%;top:50%}
+.unlit .lampGlow{opacity:0}
+.shine{animation:shine 2s steps(2) infinite}
+@keyframes shine{50%{opacity:.25}}
+.steam{animation:vapor 2.4s steps(5) infinite}
+@keyframes vapor{to{transform:translateY(-13px);opacity:0}}
+.tail{transform-origin:280px 175px;animation:wag 3s steps(6) infinite}
+@keyframes wag{50%{transform:rotate(13deg)}}
+.hint{text-align:center;color:#c8aef5}
+.pixel .journal h2{font-size:13px}
+
+.cinema{--violet:#d8ee84;background:#0d0e0c}
+.frame{isolation:isolate;position:relative;margin:-80px 0 65px;min-height:clamp(720px,96vh,1050px);display:flex;align-items:center;padding:115px 9% 70px;overflow:hidden}
+.frame img{object-fit:cover;object-position:50% 22%;width:65%!important;left:auto!important;z-index:-2;filter:grayscale(100%) contrast(1.08);animation:zoom 3s ease-out both;transform:scale(1.01)}
+@keyframes zoom{from{transform:scale(1.06)}}
+.frame:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d0e0c 35%,transparent 72%),linear-gradient(0deg,#0d0e0c,transparent 32%)}
+.frame h1{font:400 clamp(130px,14vw,225px)/.83 "Bebas Neue";letter-spacing:-.025em;margin:30px 0;animation:appear .9s both}
+.frame span,.frame small{color:var(--violet)}
+.frame small{letter-spacing:.12em}
+.frame p{font-size:20px}
+.cinema .journal h2{font:400 36px "Bebas Neue";letter-spacing:.03em}
+
+.studio{--violet:#85e6c1;background:radial-gradient(ellipse at top left,#233d54,transparent 65%),radial-gradient(ellipse at bottom right,#234943,transparent 60%),#101622}
+.desktop{width:min(91%,1160px);margin:6vh auto;background:#111722;border:1px solid #445164;border-radius:16px;overflow:hidden;box-shadow:0 28px 80px #0005}
+.titlebar{background:#242d3b;padding:15px 20px;color:#c4cedc}
+.titlebar i{width:11px;height:11px;border-radius:50%;background:#fe8884}
+.titlebar i:nth-child(2){background:#f5c165}
+.titlebar i:nth-child(3){background:var(--violet)}
+.titlebar span{margin:auto;padding-right:50px}
+.deskLayout{display:grid;grid-template-columns:30% 70%}
+.deskLayout header{padding:44px 30px;background:#191f2b}
+.deskLayout img{border-radius:50%;object-fit:cover}
+.deskLayout h1{font-size:30px;line-height:1.2;letter-spacing:-.05em;margin-top:16px}
+.deskLayout h2{font-size:18px;color:var(--violet)}
+.deskLayout header p{font-size:15px;color:#b8bed2}
+.deskLayout header aside{margin:42px 0 10px}
+.deskLayout .links{gap:15px}
+.tabs{gap:0;background:#191f2b;flex-wrap:wrap}
+.tabs button{padding:16px;color:#b8bed2;border-top:2px solid transparent}
+.tabs button[aria-pressed=true]{background:#111722;color:var(--violet);border-color:currentColor}
+.file{padding:38px}
+.file .journal,.file section{width:100%;margin:0}
+.file section{display:none}
+.tab0 section:first-child,.tab1 #work,.tab2 #experience,.tab3 #contact{display:block}
+.console{border-top:1px solid #374154;padding:20px 36px}
+.console button{margin-left:auto;padding:6px 14px;background:var(--violet);border-radius:6px;color:#111722}
+.editor pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:0 36px 30px;font-size:14px;color:var(--violet)}
+@media(max-width:960px){
+.opening,.deskLayout{grid-template-columns:100%;gap:35px}.opening{max-width:620px}.deskLayout{gap:0}.deskLayout header{padding:24px}.deskLayout img{float:right;width:78px;height:78px}.deskLayout header aside,.deskLayout header p:last-child{display:none}
+.frame img{width:100%!important;object-position:50% top;height:75%!important}.frame:before{background:linear-gradient(0deg,#0d0e0c 28%,#0d0e0cb8 51%,transparent 66%)}.frame{align-items:end;padding:0 7% 42px;min-height:max(800px,96svh)}.frame h1{font-size:112px}.frame small{font-size:11px}.frame p{font-size:16px}
+}
+@media(max-width:600px){
+.folio{font-size:16px;padding-top:18px}.switcher a{font-size:11px;padding:9px 8px}.opening{padding:46px 0 36px;margin-bottom:36px}.pixel h1{font-size:10vw}.pixel .opening p{font-size:14px}.journal article{gap:12px}.art{width:38px;height:38px;border-radius:9px}.art svg{width:20px}.journal h3{font-size:20px}.file,.console{padding:22px}.tabs button{width:50%;padding:10px;font-size:12px}.titlebar{font-size:11px;padding:12px;gap:5px}.titlebar span{padding:0}.deskLayout h1{font-size:23px}.deskLayout img{width:61px;height:61px}.frame{margin-top:-66px}.frame small{letter-spacing:0}.file .art{display:none}.editor{min-width:0}
+}
+@media(max-width:410px){.switcher{flex-wrap:wrap;justify-content:center;max-width:95%}.switcher a{font-size:10px;padding:8px 5px}}

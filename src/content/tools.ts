@@ -17,7 +17,7 @@ export const tools: Tool[] = [
   {
     slug: "webhook-tester",
     name: "Webhook tester",
-    tagline: "Get a temporary URL and see every request sent to it.",
+    tagline: "Inspect incoming requests at a temporary URL.",
     title: "Webhook Tester: inspect webhook requests online",
     description:
       "Create a temporary URL, point Stripe, GitHub or any service at it, and see each request with its headers and body. Check signatures and test retries. Free, no sign-up.",
@@ -101,7 +101,7 @@ export const tools: Tool[] = [
   {
     slug: "cache-test",
     name: "Live cache test",
-    tagline: "Run 100 real database lookups with and without a Redis cache and see the measured times.",
+    tagline: "Compare 100 Postgres lookups with and without Redis.",
     title: "Live Cache Test: Postgres with and without Redis",
     description:
       "Run a real test on a live backend: the same report on 100,000 rows, 100 times straight from Postgres and 100 times through a Redis cache. See total time, median, slowest 5% and database queries.",
@@ -192,7 +192,7 @@ export const tools: Tool[] = [
   {
     slug: "jwt-decoder",
     name: "JWT decoder",
-    tagline: "Read a JSON Web Token and check its expiry and signature.",
+    tagline: "Inspect token claims, expiry and signature.",
     title: "JWT Decoder: read and verify JSON Web Tokens",
     description:
       "Decode a JSON Web Token in your browser. See the header, the claims and the expiry time in plain words, and verify HS256, HS384 or HS512 signatures. The token is never uploaded.",
@@ -283,7 +283,7 @@ export const tools: Tool[] = [
   {
     slug: "cron-expression",
     name: "Cron expression explainer",
-    tagline: "See what a cron schedule means and when it runs next.",
+    tagline: "Read a schedule and preview its next runs.",
     title: "Cron Expression Explainer: next run times",
     description:
       "Paste a cron expression to read it in plain words and see its next run times in your time zone or UTC. Supports ranges, steps, lists and names.",

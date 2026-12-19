@@ -1,0 +1,675 @@
+/* Personal terminal, set against the original landscape. */
+.horizon {
+  --accent: #ffcbac;
+  --mint: #8ce5be;
+  --muted: #b9b7cc;
+  --line: #ffffff21;
+  --dot: var(--mint);
+  --mono: "IBM Plex Mono", monospace;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 5vh 0 5vh 6.5vw;
+  display: grid;
+  align-items: center;
+  font: 500 16px/1.65 var(--sans);
+  letter-spacing: -0.01em;
+  color: #faf8ff;
+  background: #130e29;
+}
+.horizon ::selection {
+  background: #ffc9a7;
+  color: #25102c;
+}
+.panorama,
+.twilight,
+.horizon:before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.panorama {
+  z-index: -3;
+}
+.panorama img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 92% center;
+  display: block;
+}
+.horizon:before {
+  z-index: -2;
+  content: "";
+  background:
+    linear-gradient(90deg, #0a062695, transparent 60%),
+    linear-gradient(0deg, #11092399, transparent 20%);
+}
+.notebook {
+  width: clamp(520px, 44vw, 690px);
+}
+.identity-card,
+.direct,
+.direct a,
+.ambience,
+.ambience span,
+.trace-link,
+.http-heading,
+.run-trace,
+.race-row > div {
+  display: flex;
+  align-items: center;
+}
+.identity-card {
+  gap: 24px;
+  margin: 0 0 30px 4px;
+  animation: morning 0.55s both;
+}
+.identity-card img {
+  width: clamp(96px, 8.7vw, 130px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #fff9edba;
+  box-shadow: 0 10px 42px #09071355;
+  filter: brightness(0.83) contrast(1.035) saturate(0.96);
+}
+.identity-card h1 {
+  font-size: clamp(36px, 3.3vw, 52px);
+  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: -0.058em;
+  text-shadow: 0 2px 16px #210c3f44;
+}
+.identity-card p {
+  font: 500 clamp(14px, 1.2vw, 19px)/1.6 var(--mono);
+  color: #ffcfb2;
+  margin: 3px 0 10px;
+}
+.direct {
+  gap: 18px;
+}
+.direct a {
+  justify-content: center;
+  min-height: 24px;
+  transition: 0.2s;
+}
+.direct a:last-child {
+  padding-left: 18px;
+  border-left: 1px solid #ffffff50;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.direct a:hover {
+  color: var(--accent);
+}
+
+@keyframes morning {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.mac-shell {
+  --inset: clamp(19px, 1.9vw, 30px);
+  display: flex;
+  flex-direction: column;
+  height: clamp(425px, 50svh, 510px);
+  overflow: hidden;
+  color: #f0edf7;
+  background: #100e1fdf;
+  backdrop-filter: blur(24px) saturate(120%);
+  border: 1px solid #ffffff44;
+  border-radius: 14px;
+  box-shadow:
+    0 30px 90px -20px #08051ab0,
+    inset 0 1px #ffffff19;
+  font: 500 clamp(14px, 1.03vw, 16px)/1.65 var(--mono);
+  letter-spacing: -0.014em;
+  animation: morning 0.6s both;
+}
+.mac-shell.maximized {
+  position: fixed;
+  inset: 5svh 6vw;
+  height: 90svh;
+  z-index: 5;
+  background: #0e0d1af5;
+}
+.restore-shell {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 16px;
+  border: 1px solid #ffffff40;
+  background: #120f23d9;
+  border-radius: 10px;
+  font: 500 15px var(--mono);
+}
+.mac-strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  background: #ffffff12;
+  border-bottom: 1px solid #ffffff1a;
+  font: 650 14px var(--sans);
+  color: #e5e1ec;
+  user-select: none;
+}
+.mac-strip > span,
+.back-ls,
+.lights,
+.shell-input,
+.file-list button,
+.tools-route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mac-strip > span svg {
+  color: #8ac9f9;
+}
+.lights {
+  position: absolute;
+  left: 16px;
+}
+.lights button {
+  border-radius: 50%;
+  background: #ff6059;
+  width: 13px;
+  height: 13px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.lights button:after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.lights button:nth-child(2) {
+  background: #ffbd44;
+}
+.lights button:nth-child(3) {
+  background: #2ccc56;
+}
+.lights svg {
+  opacity: 0;
+  color: #351c21;
+  stroke-width: 3px;
+  width: 9px;
+  height: 9px;
+}
+.lights:hover svg,
+.lights button:focus-visible svg {
+  opacity: 1;
+}
+.back-ls {
+  position: absolute;
+  right: 15px;
+  gap: 4px;
+  font: 500 14px var(--mono);
+}
+.terminal-scroll {
+  min-height: 0;
+  flex: 0 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff35 transparent;
+  padding: 20px var(--inset) 6px;
+  overflow-wrap: anywhere;
+}
+.terminal-scroll:focus-visible {
+  outline-offset: -3px;
+}
+.session {
+  animation: morning 0.25s both;
+}
+.user-host {
+  white-space: nowrap;
+  color: #83e6c3;
+}
+.user-host span {
+  color: #bfffea;
+}
+.user-host i {
+  font-style: normal;
+  color: #b99bff;
+}
+.user-host b {
+  color: #ffb58f;
+}
+.line {
+  margin-bottom: 9px;
+  color: white;
+}
+.session p {
+  margin: 8px 0 15px;
+}
+.session strong {
+  color: #ffcca4;
+  font-weight: 500;
+}
+.shell-input {
+  padding: 10px var(--inset) 21px;
+  cursor: text;
+}
+.shell-input > div {
+  flex: 1;
+  position: relative;
+}
+.shell-input input {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  caret-color: #9ae8c9;
+}
+
+.shell-input button {
+  padding: 1px 9px;
+  border-radius: 5px;
+  background: #fff2;
+}
+
+.session :is(a, button, summary) {
+  color: #a4daff;
+  cursor: pointer;
+}
+.session :is(a, button, summary):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.session h2 {
+  font: 500 1.1em var(--mono);
+  color: var(--accent);
+  margin: 20px 0 7px;
+}
+.session h2:first-of-type {
+  margin-top: 13px;
+}
+.session small {
+  display: block;
+  color: #c9b7e6;
+  font-size: 0.92em;
+  line-height: 1.6;
+}
+.session li {
+  padding-left: 19px;
+  position: relative;
+  margin: 10px 0;
+}
+.session li:before {
+  content: "›";
+  color: var(--mint);
+  position: absolute;
+  left: 0;
+}
+.session details {
+  margin-top: 12px;
+}
+.session pre {
+  font: inherit;
+  white-space: pre-wrap;
+  color: #aff4d6;
+}
+.session article + article {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  margin-top: 22px;
+}
+.session .trace-link {
+  gap: 8px;
+  margin: 11px 0;
+  color: var(--mint);
+}
+.help-list {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.horizon dialog {
+  font: 500 16px/1.6 var(--sans);
+}
+.horizon dialog .run-trace {
+  color: #170c24;
+}
+.horizon dialog .run-trace svg {
+  margin-right: 6px;
+}
+.horizon dialog .http-heading button {
+  color: white;
+}
+.horizon dialog small {
+  font: 500 12px/1.6 var(--mono);
+  color: var(--muted);
+}
+.ambience {
+  gap: 10px;
+  position: absolute;
+  bottom: 4%;
+  right: 4%;
+  font: 500 12px var(--mono);
+  color: #fff;
+}
+.ambience span {
+  gap: 8px;
+  text-shadow: 0 2px 8px black;
+  margin-right: 7px;
+}
+.ambience time {
+  color: var(--accent);
+}
+.ambience button {
+  background: #1813337a;
+  backdrop-filter: blur(12px);
+  border: 1px solid #ffffff60;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.ambience button svg {
+  width: 17px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pause-sky {
+    display: none !important;
+  }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .horizon {
+    padding-left: 4%;
+  }
+  .notebook {
+    width: min(56vw, 530px);
+  }
+  .panorama img {
+    object-position: 76% center;
+  }
+  .mac-shell {
+    font-size: 13px;
+    --inset: 17px;
+  }
+  .file-list {
+    column-gap: 5%;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .horizon {
+    display: block;
+    padding: 0;
+    min-height: 100svh;
+    overflow: visible;
+  }
+  .panorama,
+  .twilight {
+    height: clamp(245px, 70vw, 460px);
+  }
+  .panorama img {
+    object-position: 88% 50%;
+  }
+  .horizon:before {
+    height: clamp(245px, 70vw, 460px);
+    background: linear-gradient(0deg, #130e29 0%, transparent 48%);
+  }
+  .notebook {
+    margin: auto;
+    width: min(94%, 600px);
+    padding: clamp(205px, 57vw, 380px) 0 28px;
+  }
+  .identity-card {
+    gap: 15px;
+    align-items: flex-end;
+    margin: 0 7px 23px;
+    text-shadow: 0 2px 9px #11051e;
+  }
+  .identity-card img {
+    width: 86px;
+  }
+  .identity-card h1 {
+    font-size: clamp(26px, 7vw, 35px);
+  }
+  .identity-card p {
+    margin: 3px 0 6px;
+    font-size: 13px;
+  }
+  .direct {
+    gap: 13px;
+  }
+  .direct a:last-child {
+    font-size: 13px;
+    padding-left: 13px;
+  }
+  .ambience {
+    top: 14px;
+    bottom: auto;
+    right: 15px;
+  }
+  .ambience span {
+    display: none;
+  }
+  .mac-shell {
+    font-size: 13px;
+    --inset: 16px;
+    line-height: 1.6;
+    height: clamp(450px, 59svh, 560px);
+  }
+  .mac-shell.maximized {
+    inset: 2svh 3vw;
+    height: 96svh;
+  }
+  .mac-strip {
+    font-size: 13px;
+  }
+  .file-list {
+    column-gap: 5%;
+    margin-bottom: 12px;
+  }
+  .shell-input input {
+    font-size: 16px;
+  }
+  .shell-input {
+    padding-bottom: 14px;
+  }
+  .lights {
+    gap: 9px;
+    left: 12px;
+  }
+  .lights button {
+    height: 12px;
+    width: 12px;
+  }
+}
+@media (max-width: 510px) {
+  .identity-card p span {
+    display: none;
+  }
+  .file-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 4%;
+  }
+  .terminal-scroll {
+    padding-top: 14px;
+  }
+  .file-list button {
+    min-height: 32px;
+  }
+  .mac-shell {
+    height: 475px;
+  }
+}
+@media (max-width: 375px) {
+  .identity-card img {
+    width: 69px;
+  }
+  .direct {
+    gap: 9px;
+  }
+  .mac-shell {
+    font-size: 12px;
+    --inset: 12px;
+  }
+  .file-list button {
+    gap: 5px;
+  }
+}
+
+.terminal-scroll {
+  flex: 0 1 auto;
+}
+
+.mac-shell {
+  height: clamp(428px, 49svh, 490px);
+}
+.mac-shell .terminal-scroll {
+  flex: 1 1 auto;
+}
+.file-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 21px 0 14px;
+}
+.session .file-list button {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 49px;
+  background: #ffffff0b;
+  border: 1px solid #ffffff26;
+  border-radius: 9px;
+  padding: 10px 14px;
+  color: var(--text, #f9f8ff);
+  font: 650 15px var(--sans);
+  transition: 0.18s;
+}
+.session .file-list button:hover {
+  background: #cdaaff1c;
+  border-color: #b79cf8a8;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+.file-list button svg:first-child {
+  color: #95ceff;
+}
+.file-list button:nth-child(2) svg:first-child {
+  color: #c8a3ff;
+}
+.file-list button:nth-child(3) svg:first-child {
+  color: #f7bd90;
+}
+.file-list button:nth-child(4) svg:first-child {
+  color: #92e6c8;
+}
+.file-list button svg:last-child {
+  margin-left: auto;
+  color: #afa7c4;
+}
+.shell-options,
+.shell-options a,
+.shell-options button,
+.shell-input button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.shell-options,
+.shell-input {
+  min-height: 54px;
+  border-top: 1px solid var(--line);
+  padding: 10px var(--inset);
+  background: #ffffff04;
+}
+.shell-options {
+  justify-content: space-between;
+  font: 600 13px var(--sans);
+  color: #d2cbdf;
+}
+.shell-options button,
+.shell-options a {
+  min-height: 31px;
+}
+.shell-options :is(a, button):hover {
+  color: var(--accent);
+}
+.shell-options button:last-child {
+  color: var(--mint);
+}
+.shell-input button {
+  height: 30px;
+}
+.shell-input input::placeholder {
+  color: #beb9d5;
+}
+@media (max-width: 1100px) {
+  .shell-options {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .mac-shell {
+    height: 435px;
+  }
+  .shell-options {
+    padding: 8px 12px;
+    gap: 5px;
+  }
+  .session .file-list button {
+    font-size: 14px;
+    padding: 9px;
+    gap: 6px;
+  }
+  .file-list {
+    margin-top: 16px;
+    gap: 8px;
+  }
+}
+@media (max-width: 510px) {
+  .shell-options {
+    font-size: 12px;
+  }
+  .shell-options button:nth-child(2) {
+    display: none;
+  }
+  .mac-strip > span {
+    font-size: 12px;
+  }
+  .back-ls {
+    font-size: 12px;
+    gap: 1px;
+    right: 8px;
+  }
+  .shell-input {
+    gap: 5px;
+    padding-inline: 11px;
+  }
+  .shell-input button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 369px) {
+  .session .file-list button {
+    font-size: 13px;
+  }
+  .file-list button svg:last-child {
+    display: none;
+  }
+  .mac-strip > span svg {
+    display: none;
+  }
+  .shell-options {
+    font-size: 11px;
+  }
+}

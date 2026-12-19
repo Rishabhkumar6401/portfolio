@@ -12,7 +12,7 @@ export const hero = {
   tag: "3+ years in production",
   // Rendered on two lines: I'm Rishabh, / a <i>backend</i> engineer.
   headline: { first: "I'm Rishabh,", before: "a ", accent: "backend", after: " engineer." },
-  intro: "I build REST APIs, background jobs and webhook integrations for web products.",
+  intro: "I built YourGPT’s public REST API and connected eight messaging channels to a single live inbox.",
 } as const;
 
 // The one sentence under the hero. It lights up word by word as the visitor scrolls.
@@ -75,10 +75,11 @@ export type Job = {
 
 export const experience: Job[] = [
   {
-    dates: "Jan 2025 to now",
+    dates: "Jan 2025 to present",
     role: "Node.js Backend Developer",
-    place: "Delta4 Infotech, on the YourGPT AI chatbot platform",
+    place: "YourGPT at Delta4 Infotech",
     bullets: [
+      "Cut a MySQL inbox query from 60 seconds to 0.4 milliseconds on a dataset of 20 million messages.",
       "Built the platform's public REST API with token auth, scoped permissions, Redis caching and per-token rate limits.",
       "Developed a campaign engine that delivers over email, WhatsApp, SMS and voice.",
       "Integrated 8 messaging channels through webhook pipelines, with live dashboard updates over Socket.IO and Redis.",
@@ -131,6 +132,8 @@ export const apiProfile = {
   role: "Backend Engineer",
   experience: "3+ years",
   currentlyAt: "Delta4 Infotech",
+
+  since: "2025-01",
   stack: ["Node.js", "TypeScript", "Express", "MySQL", "Redis", "AWS"],
   email: links.email,
 } as const;

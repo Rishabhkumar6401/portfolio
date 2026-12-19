@@ -1,0 +1,175 @@
+.twilight {
+  z-index: -1;
+  overflow: hidden;
+}
+.twilight i {
+  position: absolute;
+  border-radius: 50%;
+  height: 3px;
+  width: 3px;
+  background: #fff;
+  box-shadow: 0 0 7px 1px #fff8cf99;
+  animation: twinkle ease-in-out infinite;
+}
+.twilight i:nth-child(n + 19) {
+  background: #ffcf86;
+  box-shadow: 0 0 8px 1px #ff9d40;
+  animation-name: floatAway;
+}
+.twilight b {
+  position: absolute;
+  top: 0;
+  left: 60%;
+  height: 1px;
+  width: 12vw;
+  background: linear-gradient(90deg, white, transparent);
+  animation: streak 14s 1s infinite;
+  opacity: 0;
+}
+.twilight.frozen * {
+  animation-play-state: paused;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+@keyframes floatAway {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(4vw, -22vh);
+  }
+}
+@keyframes streak {
+  0% {
+    opacity: 0;
+    transform: rotate(-32deg);
+  }
+  3% {
+    opacity: 1;
+  }
+  12%,
+  100% {
+    opacity: 0;
+    transform: translate(-31vw, 19.4vw) rotate(-32deg);
+  }
+}
+.horizon dialog {
+  margin: auto;
+  border: 1px solid #ffffff40;
+  border-radius: 20px;
+  color: #f7f5ff;
+  background: #151328;
+  width: min(92%, 600px);
+  max-height: 86svh;
+  overscroll-behavior: contain;
+  box-shadow: 0 32px 140px #050411aa;
+}
+.horizon dialog[open] {
+  animation: morning 0.28s both;
+}
+.horizon dialog::backdrop {
+  background: #08071eab;
+  backdrop-filter: blur(9px);
+}
+html:has(.horizon dialog[open]) {
+  overflow: hidden;
+}
+
+.simulator {
+  padding: clamp(18px, 4vw, 34px);
+}
+.http-heading,
+.race-row > div {
+  justify-content: space-between;
+}
+.horizon dialog h2 {
+  font: 650 clamp(23px, 4vw, 30px)/1.25 var(--sans);
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.http-heading {
+  margin-bottom: 24px;
+}
+.http-heading button {
+  height: 36px;
+  width: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.race-row b {
+  color: var(--mint);
+}
+.simulator label {
+  display: block;
+  margin: 22px 0 16px;
+}
+.simulator output {
+  float: right;
+  color: #ffcca4;
+}
+.simulator input {
+  width: 100%;
+  accent-color: #ffc095;
+  display: block;
+  cursor: pointer;
+  margin: 12px 0;
+}
+.run-trace {
+  padding: 10px 17px;
+  border-radius: 28px;
+  gap: 9px;
+  background: #ffcca4;
+  color: #1c0d2b;
+  font: 700 15px var(--sans);
+}
+.simulator small {
+  display: block;
+  margin-top: 24px;
+  font-size: 12px;
+}
+.race-row {
+  font-size: 15px;
+  margin-top: 24px;
+}
+.race-row > div + div {
+  justify-content: flex-start;
+  gap: 5px;
+  margin-top: 9px;
+}
+.race-row span {
+  flex: 1 0 0;
+  max-width: 40px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  animation: morning 0.3s both;
+}
+.race-row svg {
+  width: 17px;
+}
+.accepted {
+  background: #193734;
+  color: #9fffc9;
+}
+.duplicate {
+  background: #492139;
+  color: #ffa7c4;
+}
+.ignored {
+  background: #323048;
+  color: #bbb9d1;
+}

@@ -1,15 +1,14 @@
-/* Light, soft and tactile, with 3D objects floating behind the text (components/Scene.tsx). */
 :root{
-  --bg:#F2F4EC;--ink:#0F1C15;--mute:#5A665E;--soft:#2B382F;--dim:rgba(15,28,21,.17);--line:rgba(15,28,21,.13);
-  --accent:#C6F06A;--dot:#1F7A45;--tag-ink:#10190F;
+  --bg:#f7f6ff;--ink:#191a29;--mute:#575757;--soft:#2B382F;--dim:rgba(15,28,21,.17);--line:rgba(15,28,21,.13);
+  --accent:#b2a2ff;--dot:#7056d5;--tag-ink:#10190F;
   --surface:#fff;--glass:rgba(255,255,255,.78);--btn:var(--ink);--btn-ink:#fff;--shadow:rgba(20,28,24,.34);
-  --display:var(--font-display),Georgia,serif;--sans:var(--font-sans),Helvetica,Arial,sans-serif;
+  --display:"Manrope Variable",Georgia,serif;--sans:"Manrope Variable",Helvetica,Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--bad:#B42318;
   --ease:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,5vw,84px);
 }
 :root[data-theme="dark"]{
-  --bg:#0C130F;--ink:#EEF2E6;--mute:#98A69C;--soft:#C9D2C6;--dim:rgba(238,242,230,.2);--line:rgba(238,242,230,.14);
-  --dot:#C6F06A;--surface:#18211B;--glass:rgba(24,33,27,.8);--btn:var(--accent);--btn-ink:#10190F;--shadow:rgba(0,0,0,.7);--bad:#FF9385;
+  --bg:#0b0d1a;--ink:#EEF2E6;--mute:#98A69C;--soft:#C9D2C6;--dim:rgba(238,242,230,.2);--line:rgba(238,242,230,.14);
+  --dot:#b2a2ff;--surface:#1b1c32;--glass:rgba(24,33,27,.8);--btn:var(--accent);--btn-ink:#10190F;--shadow:rgba(0,0,0,.7);--bad:#FF9385;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -20,13 +19,8 @@ ul,ol{list-style:none}
 ::selection{background:var(--accent);color:var(--tag-ink)}
 :focus-visible{outline:2px solid var(--dot);outline-offset:3px;border-radius:6px}
 
-/* headline type: a soft serif, with italics for the one word that matters */
-.disp{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:500;letter-spacing:-.03em}
-.disp i{font-style:italic;font-weight:400}
-
-/* the 3D canvas sits behind everything and never takes clicks */
-.scene{z-index:0}
-main,.top{position:relative;z-index:1}
+.disp{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:800;letter-spacing:-.06em}
+.disp i{font-style:normal;color:#9278ff}
 
 /* top line */
 .top{display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad)}
@@ -40,15 +34,8 @@ main,.top{position:relative;z-index:1}
 .mode .sun,:root[data-theme="dark"] .mode .moon{display:none}
 :root[data-theme="dark"] .mode .sun{display:block}
 
-/* dock: the small floating menu */
-.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:6px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;box-shadow:0 0 0 1px var(--line),0 18px 40px -16px var(--shadow)}
-.dock a{padding:9px 15px;border-radius:12px;font-size:14.5px;font-weight:500;color:var(--mute);white-space:nowrap;transition:background .25s,color .25s}
-.dock a:hover{color:var(--ink)}
-.dock a.on{background:var(--ink);color:var(--bg)}
-.dock a.cv{color:var(--ink);box-shadow:0 0 0 1px var(--line) inset}
-
 /* buttons you want to press */
-.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 22px;border-radius:15px;font-weight:600;font-size:16px;background:var(--btn);color:var(--btn-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -3px 0 rgba(0,0,0,.28),0 14px 24px -12px var(--shadow);transition:transform .2s var(--ease),box-shadow .2s}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 22px;border-radius:9px;font-weight:600;font-size:16px;background:var(--btn);color:var(--btn-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -3px 0 rgba(0,0,0,.28),0 14px 24px -12px var(--shadow);transition:transform .2s var(--ease),box-shadow .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.28),0 6px 12px -8px var(--shadow)}
 .btn.light{background:var(--surface);color:var(--ink);box-shadow:inset 0 -3px 0 rgba(0,0,0,.09),0 0 0 1px var(--line),0 14px 24px -14px var(--shadow)}
@@ -57,97 +44,7 @@ main,.top{position:relative;z-index:1}
 .btn:disabled{opacity:.45;cursor:default;transform:none}
 .tag{display:inline-block;background:var(--accent);color:var(--tag-ink);padding:6px 11px;border-radius:9px;font-size:13.5px;font-weight:600}
 
-/* hero */
-.hero{min-height:min(calc(100vh - 82px),780px);display:grid;place-items:center;text-align:center;padding:20px var(--pad) 70px}
-.hero h1{font-size:clamp(44px,7.4vw,112px);line-height:.98;margin:22px 0}
-.hero p{max-width:560px;margin:0 auto;color:var(--mute);font-size:clamp(17px,1.4vw,20px)}
-.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-.rise>*{opacity:0;transform:translateY(22px);animation:rise 1s var(--ease) forwards}
-.rise>*:nth-child(2){animation-delay:.08s}.rise>*:nth-child(3){animation-delay:.18s}.rise>*:nth-child(4){animation-delay:.28s}
 @keyframes rise{to{opacity:1;transform:none}}
-
-/* statement: one sentence that lights up word by word (components/Statement.tsx) */
-.statement{padding:clamp(24px,5vh,60px) var(--pad);display:grid;place-items:center}
-.statement p{max-width:1000px;text-align:center;font-size:clamp(26px,3.5vw,54px);line-height:1.1}
-.js .statement span{color:var(--dim);transition:color .4s}
-.js .statement span.on{color:var(--ink)}
-
-/* work: without JS the projects simply stack. With JS the section pins and scrolls through them. */
-.work{padding:0 var(--pad)}
-.pane{padding:5vh 0}
-.pane h2{font-size:clamp(38px,4.8vw,74px);line-height:.98;margin:16px 0 0}
-.pane small{display:block;margin-top:16px;color:var(--mute);font-size:14px}
-.case{margin-top:24px;max-width:560px;border-top:1px solid var(--line)}
-.case div{display:grid;grid-template-columns:122px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16.5px}
-.case dt{color:var(--mute);font-size:13.5px;font-weight:600;padding-top:3px}
-.rail{display:none}
-.js .work{height:calc(var(--slides,4)*110vh);padding:0}
-/* A pinned slide is centred in the screen, which leaves empty space above and below it on tall
-   screens. Pull the neighbours into that space so the gaps stay the same on every screen. */
-@media(min-width:821px){
-  .js .work{margin-top:calc(-1*max(0px,(100vh - 700px)/2))}
-  .js #experience{margin-top:calc(-1*max(0px,(100vh - 900px)/2))}
-}
-.js .pin{position:sticky;top:0;height:100vh;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,46%) 1fr;padding:0 var(--pad)}
-.js .panes{position:relative}
-.js .pane{position:absolute;left:0;right:0;top:50%;padding:0;transform:translateY(-44%);opacity:0;pointer-events:none;transition:opacity .45s,transform .8s var(--ease)}
-.js .pane.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
-.js .rail{position:absolute;left:var(--pad);bottom:96px;display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mute)}
-.rail b{font-family:var(--display);font-size:22px;font-weight:500;color:var(--ink)}
-.rail span{display:block;width:140px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
-.rail i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
-.rail em{font-style:normal;margin-left:14px;padding-left:18px;border-left:1px solid var(--line)}
-
-/* experience and about */
-.block{padding:14vh var(--pad) 0;max-width:1320px;margin:0 auto}
-.block>h2{font-size:clamp(36px,4.6vw,68px);line-height:1;margin-bottom:34px}
-.xp{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.25fr);gap:24px;padding:26px 0;border-top:1px solid var(--line)}
-.xp:last-child{border-bottom:1px solid var(--line)}
-.xp .when{color:var(--mute);font-size:15px;padding-top:6px}
-.xp h3{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:500;letter-spacing:-.02em;font-size:clamp(23px,2.2vw,31px);line-height:1.08}
-.xp h3 span{display:block;font-family:var(--sans);font-size:15.5px;font-weight:400;letter-spacing:0;color:var(--mute);margin-top:8px}
-.xp ul{display:grid;gap:9px;align-content:start}
-.xp li{position:relative;padding-left:20px;color:var(--soft)}
-.xp li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--dot)}
-.about{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(36px,7vw,110px);align-items:start}
-.about-text{display:grid;gap:clamp(28px,4vw,44px)}
-.about-text>p{font-size:clamp(20px,1.9vw,27px);line-height:1.32;letter-spacing:-.01em;max-width:760px}
-.kit{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,56px);border-bottom:1px solid var(--line)}
-.kit div{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
-
-/* the hanging ID card (components/IdCard.tsx) */
-.badge{display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none}
-.badge-pin{width:12px;height:12px;border-radius:50%;background:var(--ink);position:relative;z-index:1}
-.badge-swing{display:flex;flex-direction:column;align-items:center;margin-top:-6px;transform-origin:top center;will-change:transform;cursor:grab;touch-action:pan-y}
-.badge-swing:active{cursor:grabbing}
-.badge-rope{display:block;overflow:visible;pointer-events:none}
-.badge-rope path{stroke:var(--ink);fill:none}
-.badge-clip{fill:var(--mute)}
-.badge-card{width:236px;margin-top:-2px;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 34px 50px -26px var(--shadow);pointer-events:none}
-.badge-photo{position:relative;height:236px;background:var(--accent)}
-.badge-photo img{object-fit:cover;object-position:50% 12%}
-.badge-slot{position:absolute;z-index:1;top:11px;left:50%;width:46px;height:9px;margin-left:-23px;border-radius:9px;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
-.badge-body{padding:15px 16px 17px;text-align:center}
-.badge-body b{display:block;font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:600;font-size:21px;letter-spacing:-.02em;line-height:1.15}
-.badge-body span{display:block;margin-top:3px;color:var(--mute);font-size:13.5px}
-.badge-bars{display:flex;gap:2px;align-items:flex-end;justify-content:center;height:36px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
-.badge-bars i{display:block;border-radius:1px;background:var(--ink)}
-.badge-body em{display:block;margin-top:7px;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.22em;color:var(--dot)}
-.badge-hint{margin-top:22px;font-size:13px;color:var(--mute)}
-.kit dt{color:var(--mute);font-size:15px}
-
-/* contact */
-.contact{min-height:100vh;display:grid;place-items:center;text-align:center;padding:16vh var(--pad) 150px}
-.contact h2{font-size:clamp(52px,9vw,140px);line-height:.95;margin-bottom:24px}
-.contact .lead{max-width:460px;margin:0 auto 26px;color:var(--mute)}
-.field{display:inline-flex;align-items:center;gap:14px;padding:9px 9px 9px 22px;background:var(--surface);border-radius:20px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.07),0 0 0 1px var(--line),0 24px 44px -22px var(--shadow);font-size:clamp(17px,2vw,24px);font-weight:500;max-width:100%}
-.field a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.field .btn{padding:12px 18px;border-radius:13px;font-size:15px;flex:none}
-.out{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:28px;font-weight:500}
-.out a{display:inline-flex;gap:6px;border-bottom:1px solid var(--line);padding-bottom:3px;transition:border-color .2s}
-.out a:hover{border-color:var(--ink)}
-.end{margin-top:26px;color:var(--mute);font-size:14.5px}
-
 /* lists of tools: on the home page and on /tools */
 .block-lead{max-width:620px;color:var(--soft);margin:-14px 0 30px}
 .tool-list{border-top:1px solid var(--line)}
@@ -285,25 +182,6 @@ main,.top{position:relative;z-index:1}
 .js .reveal.in{opacity:1;transform:none}
 
 @media(max-width:820px){
-  .dock{gap:2px;max-width:calc(100vw - 20px)}
-  .dock a{padding:9px 9px;font-size:13px}
-  .hero{padding-bottom:110px}
-  .js .pin{grid-template-columns:1fr;grid-template-rows:36vh 1fr}
-  .js .panes{grid-row:2}
-  .js .pane{top:0;transform:translateY(16px)}
-  .js .pane.on{transform:none}
-  .pane h2{margin-top:10px}
-  .pane small{margin-top:10px}
-  .case{margin-top:10px}
-  .case div{grid-template-columns:1fr;gap:1px;padding:7px 0;font-size:15px;line-height:1.4}
-  .case dt{padding-top:0}
-  .js .rail{left:auto;right:var(--pad);top:18px;bottom:auto}
-  .rail span{width:70px}
-  .rail em{display:none}
-  .xp{grid-template-columns:1fr;gap:8px}
-  .about{grid-template-columns:1fr}
-  .badge{display:none}
-  .kit{grid-template-columns:1fr}
   .top-links{gap:14px}
   .tool-list a{grid-template-columns:28px minmax(0,1fr) 20px;gap:4px 12px;padding:16px 0}
   .tool-list p{grid-column:2/-1;grid-row:2}
@@ -322,7 +200,9 @@ main,.top{position:relative;z-index:1}
   .behind dl div{grid-template-columns:1fr;gap:4px}
 }
 @media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rise>*,.js .reveal{opacity:1;transform:none}
   .js .statement span{color:var(--ink)}
 }
+
+.top{border-bottom:1px solid var(--line)}.top .me:before{content:'>_ ';font-family:var(--mono);color:#b2a2ff}.top .me{font-weight:800}.tools .tag{background:none;color:var(--ink);padding:0;font:500 13px 'IBM Plex Mono',monospace;text-transform:uppercase}

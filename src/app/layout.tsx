@@ -1,22 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Instrument_Sans } from "next/font/google";
+import "@fontsource-variable/manrope/index.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
 import RevealObserver from "@/components/RevealObserver";
 import { SITE_URL } from "@/content/site";
+import { hero } from "@/content/profile";
 import "./globals.css";
 
-// Headlines: a soft serif (the SOFT axis rounds its corners). Everything else: a plain, readable sans.
-const display = Fraunces({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["SOFT", "opsz"],
-  variable: "--font-display",
-  display: "swap",
-});
-const sans = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
-
 const title = "Rishabh Kumar, backend engineer";
-const description =
-  "Backend engineer with 3+ years of production experience building REST APIs, background jobs and webhook integrations.";
+const description = `Rishabh Kumar, backend engineer with 3+ years of experience. ${hero.intro}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,8 +20,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2f4ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c130f" },
+    { media: "(prefers-color-scheme: light)", color: "#0b0d1a" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0d1a" },
   ],
 };
 
@@ -40,7 +31,7 @@ const bootScript = `(function(){var d=document.documentElement;d.classList.add('
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="light" data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
