@@ -308,12 +308,8 @@ export default function PortfolioShell(
           )}
           {screen === "about" && (
             <>
-              <p>{hero.intro}</p>
-              <p>
-                My daily stack is <strong>Node.js</strong>,{" "}
-                <strong>TypeScript</strong>, <strong>MySQL</strong> and{" "}
-                <strong>Redis</strong>.
-              </p>
+              <p>I’m a backend engineer based in Chandigarh, India.</p>
+              <p><strong>{hero.intro}</strong></p>
             </>
           )}
           {listing && (
